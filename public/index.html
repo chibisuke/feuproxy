@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>FEUProxy</title>
+  <link rel="stylesheet" href="/app.css">
+</head>
+<body>
+  <header>
+    <h1>FEUProxy</h1>
+    <button id="logout" class="link" hidden>Abmelden</button>
+  </header>
+
+  <main id="login" hidden>
+    <form id="login-form" class="card narrow">
+      <h2>Anmelden</h2>
+      <label>Admin-Passwort
+        <input type="password" id="login-password" autocomplete="current-password" required autofocus>
+      </label>
+      <button type="submit">Anmelden</button>
+      <p class="msg" id="login-msg"></p>
+    </form>
+  </main>
+
+  <main id="app" hidden>
+    <section class="card" id="status-card">
+      <h2>Status</h2>
+      <p class="state"><span class="dot" id="tunnel-dot"></span><strong id="tunnel-title"></strong></p>
+      <p id="tunnel-sub" class="muted"></p>
+      <dl id="tunnel-details"></dl>
+      <div class="row">
+        <button id="test">Verbindung testen</button>
+        <button id="reconnect" class="secondary">Neu verbinden</button>
+        <button id="edu-logout" class="secondary">Von eduVPN abmelden</button>
+      </div>
+      <p class="msg" id="status-msg"></p>
+      <p class="warn" id="tls-warn" hidden></p>
+    </section>
+
+    <section class="card" id="edu-card">
+      <h2>FernUni-Anmeldung</h2>
+      <ol class="steps">
+        <li>
+          <p>Anmeldeseite der FernUni öffnen, einloggen und den Zugriff für „eduVPN for Linux“ erlauben.</p>
+          <button id="edu-begin">Anmeldeseite öffnen</button>
+          <p class="muted small" id="edu-link-wrap" hidden>Kein neuer Tab? <a id="edu-link" target="_blank" rel="noopener">Anmeldeseite hier öffnen</a></p>
+        </li>
+        <li>
+          <p>Danach zeigt der Browser eine Fehlerseite für <code>127.0.0.1</code> – das ist richtig so.
+            Die komplette Adresse aus der Adresszeile kopieren und hier einfügen.</p>
+          <form id="edu-finish" class="row">
+            <input type="text" id="edu-callback" placeholder="http://127.0.0.1:…/callback?code=…" autocomplete="off" required>
+            <button type="submit">Anmeldung abschließen</button>
+          </form>
+        </li>
+      </ol>
+      <p class="msg" id="edu-msg"></p>
+    </section>
+
+    <section class="card" id="profile-card" hidden>
+      <h2>VPN-Profil</h2>
+      <div class="row">
+        <select id="profile-select"></select>
+        <button id="profile-save" class="secondary">Profil wechseln</button>
+      </div>
+      <p class="msg" id="profile-msg"></p>
+    </section>
+
+    <section class="card">
+      <h2>Proxy-Zugangsdaten</h2>
+      <p class="muted" id="proxy-state"></p>
+      <form id="proxy-form">
+        <div class="grid">
+          <label>Benutzername
+            <input type="text" id="proxy-user" autocomplete="off" required>
+          </label>
+          <label>Passwort
+            <input type="text" id="proxy-pass" autocomplete="off" required>
+          </label>
+        </div>
+        <div class="row">
+          <button type="submit">Speichern</button>
+          <button type="button" id="proxy-generate" class="secondary">Passwort erzeugen</button>
+        </div>
+        <p class="muted small">Das Passwort wird nur als Hash gespeichert und lässt sich später nicht mehr anzeigen.</p>
+        <p class="msg" id="proxy-msg"></p>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2>Domains über den Proxy</h2>
+      <p class="muted">Eine Domain pro Zeile; Subdomains sind eingeschlossen. Alles andere geht in Firefox direkt ins Internet.</p>
+      <form id="domains-form">
+        <textarea id="domains" rows="7" spellcheck="false"></textarea>
+        <label class="check">
+          <input type="checkbox" id="enforce">
+          Proxy lehnt Ziele außerhalb dieser Liste ab
+        </label>
+        <button type="submit">Speichern</button>
+        <p class="msg" id="domains-msg"></p>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2>Firefox einrichten</h2>
+      <ol class="steps">
+        <li>Einstellungen → Allgemein → Verbindungs-Einstellungen → <em>Automatische Proxy-Konfigurations-Adresse</em> wählen und diese Adresse eintragen:
+          <div class="row">
+            <input type="text" id="pac-url" readonly>
+            <button id="pac-copy" class="secondary">Kopieren</button>
+          </div>
+        </li>
+        <li>Beim ersten Aufruf einer FernUni-Seite fragt Firefox nach den Proxy-Zugangsdaten für <code id="proxy-address"></code> – eintragen und speichern lassen.</li>
+        <li>Nach Änderungen an der Domainliste dort auf „Neu laden“ klicken oder Firefox neu starten.</li>
+      </ol>
+      <p class="muted small">Die Adresse enthält einen geheimen Schlüssel.
+        <button id="pac-rotate" class="link">Neue Adresse erzeugen</button></p>
+      <p class="msg" id="pac-msg"></p>
+    </section>
+
+    <section class="card">
+      <h2>Admin-Passwort ändern</h2>
+      <form id="admin-form">
+        <div class="grid">
+          <label>Aktuelles Passwort
+            <input type="password" id="admin-current" autocomplete="current-password" required>
+          </label>
+          <label>Neues Passwort
+            <input type="password" id="admin-next" autocomplete="new-password" required>
+          </label>
+        </div>
+        <button type="submit">Ändern</button>
+        <p class="msg" id="admin-msg"></p>
+      </form>
+    </section>
+
+    <details class="card">
+      <summary>Protokoll</summary>
+      <pre id="log"></pre>
+    </details>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>

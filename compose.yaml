@@ -1,0 +1,15 @@
+services:
+  feuproxy:
+    build: .
+    restart: unless-stopped
+    environment:
+      DOMAIN: ${DOMAIN:?DOMAIN setzen, z. B. in .env}
+      ACME_EMAIL: ${ACME_EMAIL:-}
+    ports:
+      - "80:8081"      # Zertifikatsprüfung (Let's Encrypt)
+      - "8443:8443"    # Oberfläche und Proxy
+    volumes:
+      - feuproxy-data:/data
+
+volumes:
+  feuproxy-data:

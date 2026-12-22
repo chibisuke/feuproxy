@@ -1,0 +1,16 @@
+{
+  "name": "feuproxy",
+  "version": "1.0.0",
+  "description": "eduVPN (FernUni Hagen) als HTTPS-Proxy mit Web-Oberfläche, auf Basis von WireProxy",
+  "private": true,
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "acme-client": "^5.4.0"
+  }
+}
