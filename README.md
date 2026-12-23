@@ -39,8 +39,8 @@ Browser ──TLS──> FEUProxy :8443 ──SOCKS5 (lokal)──> WireProxy �
 ## Installation als systemd-Benutzerdienst
 
 ```sh
-git clone <Adresse dieses Repos> FEUProxy
-cd FEUProxy
+git clone https://github.com/chibisuke/feuproxy.git
+cd feuproxy
 cp config.env.example config.env
 ```
 
@@ -255,3 +255,7 @@ WireProxy wird als fertiges Binary geladen; die Version ist in
   weiter, aber keine WebSockets über unverschlüsseltes `http://`.
 - Die Domainliste kennt nur Domainnamen mit ihren Subdomains, keine IP-Adressen oder
   Pfade.
+
+## Lizenz
+
+[MIT](LICENSE)

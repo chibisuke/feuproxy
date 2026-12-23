@@ -2,6 +2,8 @@
   "name": "feuproxy",
   "version": "1.0.0",
   "description": "eduVPN (FernUni Hagen) als HTTPS-Proxy mit Web-Oberfläche, auf Basis von WireProxy",
+  "license": "MIT",
+  "repository": "github:chibisuke/feuproxy",
   "private": true,
   "main": "server.js",
   "scripts": {
